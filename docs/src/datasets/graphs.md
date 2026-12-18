@@ -39,4 +39,6 @@ WindMillEnergy
 AmazonComputers
 AmazonPhoto
 ZINC
+CoauthorCS
+CoauthorPhysics
 ```
