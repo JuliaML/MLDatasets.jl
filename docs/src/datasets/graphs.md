@@ -20,6 +20,7 @@ MLDatasets.HeteroGraph
 ```
 
 ```@docs
+Actor
 AQSOL
 ChickenPox
 CiteSeer
@@ -35,6 +36,7 @@ PubMed
 Reddit
 TemporalBrains
 TUDataset
+WebKB
 WindMillEnergy
 AmazonComputers
 AmazonPhoto

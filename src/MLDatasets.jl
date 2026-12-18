@@ -143,6 +143,10 @@ include("datasets/graphs/temporalbrains.jl")
 export TemporalBrains
 include("datasets/graphs/windmillenergy.jl")
 export WindMillEnergy
+include("datasets/graphs/webkb.jl")
+export WebKB
+include("datasets/graphs/actor.jl")
+export Actor
 
 include("datasets/graphs/amazon.jl")
 export AmazonComputers
@@ -174,6 +178,8 @@ function __init__()
     __init__pemsbay()
     __init__temporalbrains()
     __init__windmillenergy()
+    __init__webkb()
+    __init__actor()
     __init__amazon()
     __init__zinc()
     # misc
