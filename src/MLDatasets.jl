@@ -12,27 +12,16 @@ using DelimitedFiles: readdlm
 using FileIO
 import CSV
 import JSON
+import NPZ
 using LazyModules: @lazy
 using Statistics
 
-include("require.jl") # export @require
+# Use `@lazy import SomePkg` only if the returned types are not its own types,
+# since methods applied on them would encounter world-age issues
+# (see discussion in https://github.com/JuliaML/MLDatasets.jl/pull/128).
 
-# Use `@lazy import SomePkg` whenever the returned types are not its own types,
-# since for methods applied on the returned types we would encounter in world-age issues
-# (see discussion in  https://github.com/JuliaML/MLDatasets.jl/pull/128).
-# In the other case instead, use `require import SomePkg` to force
-# the use to manually import.
-
-@require import DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
-@require import ImageShow = "4e3cecfd-b093-5904-9786-8bbb286a6a31"
-@require import Chemfiles = "46823bd8-5fb3-5f92-9aa0-96921f3dd015"
-@require import NPZ = "15e1cf62-19b3-5cfa-8e77-841668bca605"
-
-# lazy imported by FileIO
 @lazy import Pickle = "fbb45041-c46e-462f-888f-7c521cafbc2c"
 @lazy import MAT = "23992714-dd62-5051-b70f-ba57cb901cac"
-@lazy import HDF5 = "f67ccb44-e63f-5c2f-98bd-6dc0ccc4ba2f"
-# @lazy import JLD2
 
 export getobs, numobs # From MLUtils.jl
 
@@ -55,8 +44,7 @@ export CachedDataset
 # include("containers/tabledataset.jl")
 # export TableDataset
 
-## TODO add back when compatible with `@lazy` or `@require`
-## which means that they cannot dispatch on types from JLD2 and HDF5
+## TODO add back as extensions
 # include("containers/hdf5dataset.jl")
 # export HDF5Dataset
 # include("containers/jld2dataset.jl")

@@ -63,7 +63,7 @@ function Titanic(; as_df = true, dir = nothing)
     path = joinpath(@__DIR__, "..", "..", "..", "data", "titanic.csv")
     df = read_csv(path)
 
-    features = df[!, DataFrames.Not(:Survived)]
+    features = df[!, setdiff(names(df), ["Survived"])]
     targets = df[!, [:Survived]]
 
     metadata = Dict{String, Any}()

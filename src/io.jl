@@ -1,4 +1,8 @@
 
+function not_loaded(pkg)
+    error("Add `import $pkg` or `using $pkg` to your code to unlock this functionality.")
+end
+
 function read_csv(path; kws...)
     return read_csv_asdf(path; kws...)
 end
@@ -12,9 +16,8 @@ function read_csv(path, sink::Type{A}; kws...) where {A <: AbstractMatrix}
     return A(read_csv(path; kws...))
 end
 
-function read_csv_asdf(path; kws...)
-    return CSV.read(path, DataFrames.DataFrame; kws...)
-end
+# implemented in MLDatasetsDataFramesExt
+read_csv_asdf(path; kws...) = not_loaded("DataFrames")
 
 function read_npy(path)
     return FileIO.load(File{format"NPY"}(path)) # FileIO does lazy import of NPZ.jl
@@ -25,7 +28,7 @@ function read_npz(path)
 end
 
 function read_pytorch(path)
-    assert_imported(Pickle._lazy_pkgid)
+    Base.root_module_exists(Pickle._lazy_pkgid) || not_loaded("Pickle")
     return Pickle.Torch.THload(path)
 end
 
@@ -41,6 +44,5 @@ function read_json(path, args...; kws...)
     return JSON.parsefile(path, args...; kws...)
 end
 
-function read_chemfile(path)
-    return Chemfiles.Trajectory(path)
-end
+# implemented in MLDatasetsChemfilesExt
+read_chemfile(path) = not_loaded("Chemfiles")

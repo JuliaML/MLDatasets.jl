@@ -9,7 +9,7 @@ function __init__windmillenergy()
 end
 
 function windmillenergy_datadir(size::String, dir = nothing)
-    dir = isnothing(dir) ? datadep"WindMillEnergy" : dir
+    dir = isnothing(dir) ? datadir("WindMillEnergy") : dir
     if size == "small" || size == "medium" || size == "large"
         LINK = "http://www-sop.inria.fr/members/Aurora.Rossi/data/windmill_output_$(size).json"
     else

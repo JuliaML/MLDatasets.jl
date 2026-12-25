@@ -1,10 +1,4 @@
-using DataDeps
-using NPZ
-using SparseArrays
-
 function __init__amazon()
-
-    ENV["DATADEPS_ALWAYS_ACCEPT"] = "true"
     DEPNAME = "Amazon"
     LINK = "https://github.com/shchur/gnn-benchmark/raw/master/data/npz"
     DOCS = "https://github.com/shchur/gnn-benchmark"
@@ -28,7 +22,7 @@ end
 
 function read_amazon_data(file; dir=nothing)
 
-    path = isnothing(dir) ? datadep"Amazon" : dir
+    path = isnothing(dir) ? datadir("Amazon") : dir
     full_path = joinpath(path, file)
 
     vars = ["attr_data","attr_indices","attr_indptr","attr_shape",

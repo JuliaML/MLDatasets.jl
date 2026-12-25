@@ -101,6 +101,10 @@ julia> convert2image(MNIST, x) # or convert2image(d, x)
 """
 function convert2image end
 
+# implemented in MLDatasetsImageCoreExt
+gray_colorview(x) = not_loaded("ImageShow")
+rgb_colorview(x) = not_loaded("ImageShow")
+
 convert2image(d::SupervisedDataset, i::Integer) = convert2image(typeof(d), d[i].features)
 function convert2image(d::SupervisedDataset, i::AbstractVector)
     convert2image(typeof(d), d[i].features)

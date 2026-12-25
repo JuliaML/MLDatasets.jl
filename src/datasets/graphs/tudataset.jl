@@ -129,7 +129,7 @@ function TUDataset(name; dir = nothing)
 end
 
 function tudataset_datadir(name, dir = nothing)
-    dir = isnothing(dir) ? datadep"TUDataset" : dir
+    dir = isnothing(dir) ? datadir("TUDataset") : dir
     LINK = "https://www.chrsmrrs.com/graphkerneldatasets/$name.zip"
     d = joinpath(dir, name)
     if !isdir(d)

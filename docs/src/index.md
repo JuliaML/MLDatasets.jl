@@ -142,12 +142,18 @@ In practice, applying `getobs` and `numobs` on datasets is equivalent to applyin
 
 MLDatasets.jl relies on many different packages in order to load and process the diverse type of datasets it supports. Most likely, any single user of the library will use a limited subset of these functionalities.
 In order to reduce the time taken by `using MLDatasets` in users' code,
-we use a [lazy import system](https://github.com/johnnychen94/LazyModules.jl) that defers the import of packages inside MLDatasets.jl as much as possible.  
-For some of the packages, some manual intervention is needed from the user. 
+we use a [lazy import system](https://github.com/johnnychen94/LazyModules.jl) and [package extensions](https://pkgdocs.julialang.org/v1/creating-packages/).
+Some of the packages have to be installed and loaded by the user:
+
+- `DataFrames` for the datasets based on tables, e.g. `Iris`, `Titanic`, `MovieLens` and `OGBDataset`.
+- `ImageShow`, or any other package that loads `ImageCore`, for [`convert2image`](@ref).
+- `Pickle` for some of the `OGBDataset`s.
+- `Chemfiles`, together with `DataFrames`, for `OrganicMaterialsDB`.
+
 As an example, the following code will produce an error:
 
 ```julia-repl
-julia> using MLDataset
+julia> using MLDatasets
 
 julia> MNIST(); # fine, MNIST doesn't require DataFrames
 
@@ -157,7 +163,7 @@ julia> Iris() # ERROR: Add `import DataFrames` or `using DataFrames` to your cod
 We can easily fix the error with an additional import as recommended by the error message:
 
 ```julia-repl
-julia> using MLDataset, DataFrames
+julia> using MLDatasets, DataFrames
 
 julia> Iris()
 dataset Iris:
@@ -176,13 +182,15 @@ various locations (see
 [`DataDeps.jl`](https://github.com/oxinabox/DataDeps.jl#configuration)
 for more information on how to configure such defaults). If the
 data can't be found in any of those locations, then the package
-will trigger a download dialog to `~/.julia/datadeps/<DATASETNAME>`. To
+will download it to `~/.julia/datadeps/<DATASETNAME>`. To
 overwrite this on a case by case basis, it is possible to specify
 a data directory directly in the dataset constructor (e.g. `MNIST(dir = <directory>)`).
 
-In order to download datasets without having to manually confirm the download, 
-you can set to true the following environmental variable:
+Datasets are downloaded without asking for confirmation. It is your responsibility to check that
+your use of a dataset complies with its license and terms of use, which you can find on the website
+linked in its documentation. To see the information on each dataset and be asked for confirmation
+before downloading it, set the following environment variable:
 
 ```julia
-ENV["DATADEPS_ALWAYS_ACCEPT"] = true
+ENV["DATADEPS_ALWAYS_ACCEPT"] = false
 ```

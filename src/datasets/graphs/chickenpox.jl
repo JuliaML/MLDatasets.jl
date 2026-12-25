@@ -9,7 +9,7 @@ function __init__chickenpox()
 end
 
 function chickenpox_datadir(dir = nothing)
-    dir = isnothing(dir) ? datadep"ChickenPox" : dir
+    dir = isnothing(dir) ? datadir("ChickenPox") : dir
     LINK = "http://www-sop.inria.fr/members/Aurora.Rossi/data/chickenpox.json"
     if length(readdir((dir))) == 0
         datadeps_fetch(LINK, dir)
