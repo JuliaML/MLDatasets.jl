@@ -20,6 +20,8 @@ function __init__amazon()
 end
 
 
+# Reads one of the .npz files of https://github.com/shchur/gnn-benchmark.
+# Also used by the Coauthor datasets, which share the file format.
 function read_amazon_data(file; dir=nothing)
 
     path = isnothing(dir) ? datadir("Amazon") : dir
@@ -40,7 +42,10 @@ function read_amazon_data(file; dir=nothing)
         data["attr_data"]
     )
 
-    x = Float32.(Matrix(x_sparse))
+    # Binary features, as in PyTorch Geometric: the Coauthor files store keyword
+    # counts, while the Amazon files only store ones. Converting the sparse matrix
+    # directly makes a single dense copy (about 1.2 GB for CoauthorPhysics).
+    x = Matrix{Float32}(x_sparse .> 0)
 
     y = vec(Int.(data["labels"])) .+ 1
 

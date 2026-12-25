@@ -138,6 +138,10 @@ export AmazonPhoto
 
 include("datasets/graphs/zinc.jl")
 export ZINC
+
+include("datasets/graphs/coauthor.jl")
+export CoauthorCS
+export CoauthorPhysics
 # Meshes
 
 include("datasets/meshes/faust.jl")
@@ -164,6 +168,7 @@ function __init__()
     __init__windmillenergy()
     __init__amazon()
     __init__zinc()
+    __init__coauthor()
     # misc
     __init__iris()
     __init__mutagenesis()

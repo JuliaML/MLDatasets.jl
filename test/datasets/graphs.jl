@@ -175,6 +175,35 @@ end
         @test maximum(a) == g.num_nodes
     end
 end
+
+@testset "$Dataset" for (Dataset, num_nodes, num_edges, num_features, num_classes) in [
+    (CoauthorCS, 18333, 163788, 6805, 15),
+    (CoauthorPhysics, 34493, 495924, 8415, 5)
+]
+    data = Dataset()
+    @test data isa AbstractDataset
+    @test length(data) == 1
+    @test data.metadata["num_classes"] == num_classes
+
+    g = data[1]
+    @test g === data[:]
+    @test g isa MLDatasets.Graph
+    @test g.num_nodes == num_nodes
+    @test g.num_edges == num_edges
+
+    x, y = g.node_data.features, g.node_data.targets
+    @test x isa Matrix{Float32}
+    @test size(x) == (num_features, num_nodes)
+    @test all(v -> v == 0 || v == 1, x)
+    @test y isa Vector{Int}
+    @test sort(unique(y)) == 1:num_classes
+
+    s, t = g.edge_index
+    @test extrema(s) == extrema(t) == (1, num_nodes)
+    @test all(s .!= t) # no self-loops
+    @test Set(zip(s, t)) == Set(zip(t, s)) # every edge is stored in both directions
+end
+
 @testset "ZINC" begin
     data = ZINC(split=:train, subset=true)
     @test data isa AbstractDataset
