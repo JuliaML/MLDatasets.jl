@@ -8,9 +8,10 @@ else
     const datadeps_download = DataDeps.Downloads.download
 end
 
+# Downloads are accepted by default, set `DATADEPS_ALWAYS_ACCEPT` to `false` to be prompted.
 function with_accept(f, manual_overwrite)
     auto_accept = if manual_overwrite === nothing
-        get(ENV, "DATADEPS_ALWAYS_ACCEPT", false)
+        get(ENV, "DATADEPS_ALWAYS_ACCEPT", true)
     else
         manual_overwrite
     end
@@ -57,8 +58,11 @@ function datafile(depname, filename, dir = nothing; recurse = true, kw...)
     end::String
 end
 
-function download_dep(depname, dir = DataDeps.determine_save_path(depname); kw...)
-    datadeps_download(DataDeps.registry[depname], dir; kw...)
+function download_dep(depname, dir = DataDeps.determine_save_path(depname);
+                      i_accept_the_terms_of_use = nothing, kw...)
+    with_accept(i_accept_the_terms_of_use) do
+        datadeps_download(DataDeps.registry[depname], dir; i_accept_the_terms_of_use, kw...)
+    end
 end
 
 function download_docstring(modname, depname)

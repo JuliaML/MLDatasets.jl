@@ -142,7 +142,7 @@ function OGBDataset(fullname; dir = nothing)
 end
 
 function read_ogb_metadata(fullname, dir = nothing)
-    dir = isnothing(dir) ? datadep"OGBDataset" : dir
+    dir = isnothing(dir) ? datadir("OGBDataset") : dir
     @assert contains(fullname, "-") "The full name should be provided, e.g. ogbn-arxiv"
     prefix, name = split(fullname, "-")
     if prefix == "ogbn"
@@ -178,7 +178,7 @@ function read_ogb_metadata(fullname, dir = nothing)
 end
 
 function makedir_ogb(fullname, url, dir = nothing)
-    root_dir = isnothing(dir) ? datadep"OGBDataset" : dir
+    root_dir = isnothing(dir) ? datadir("OGBDataset") : dir
     @assert contains(fullname, "-") "The full name should be provided, e.g. ogbn-arxiv"
     prefix, name = split(fullname, "-")
     data_dir = joinpath(root_dir, name)

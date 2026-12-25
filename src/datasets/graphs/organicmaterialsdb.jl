@@ -78,15 +78,9 @@ function process_data_if_needed(::Type{<:OrganicMaterialsDB}; dir = nothing)
 end
 
 function process_data(::Type{<:OrganicMaterialsDB}, rawfiles, procfiles)
-    structures = read_chemfile(rawfiles[1])
     bandgaps = read_csv(rawfiles[2], Matrix) |> vec
-    graphs = Graph[]
-    for frame in structures
-        pos = Float32.(Chemfiles.positions(frame))
-        z = Int.(Chemfiles.atomic_number.(frame))
-        g = Graph(num_nodes = length(z), node_data = (; pos, z))
-        push!(graphs, g)
-    end
+    graphs = [Graph(num_nodes = length(z), node_data = (; pos, z))
+              for (; pos, z) in read_chemfile(rawfiles[1])]
 
     train_graphs = graphs[1:10000]
     train_bandgaps = bandgaps[1:10000]

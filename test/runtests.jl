@@ -6,10 +6,8 @@ using DataFrames, Tables, CSV
 using ImageShow
 using ColorTypes
 using FixedPointNumbers
-using JSON3
 using Pickle
-
-ENV["DATADEPS_ALWAYS_ACCEPT"] = true
+using Chemfiles: Chemfiles
 
 include("test_utils.jl")
 
@@ -41,6 +39,9 @@ container_tests = [
     # "containers/jld2dataset.jl",
     "containers/cacheddataset.jl",
 ]
+
+include("download.jl")
+include("io.jl")
 
 @testset "Datasets" begin
     @testset "$(split(t,"/")[end])" for t in dataset_tests

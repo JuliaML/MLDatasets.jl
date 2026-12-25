@@ -175,8 +175,7 @@ end
 function convert2image(::Type{<:CIFAR10}, x::AbstractArray{T, N}) where {T, N}
     @assert N == 3 || N == 4
     x = permutedims(x, (3, 2, 1, 4:N...))
-    ImageCore = ImageShow.ImageCore
-    return ImageCore.colorview(ImageCore.RGB, x)
+    return rgb_colorview(x)
 end
 
 # DEPRECATED INTERFACE, REMOVE IN v0.7 (or 0.6.x)

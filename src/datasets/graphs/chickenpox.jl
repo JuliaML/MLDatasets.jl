@@ -9,7 +9,7 @@ function __init__chickenpox()
 end
 
 function chickenpox_datadir(dir = nothing)
-    dir = isnothing(dir) ? datadep"ChickenPox" : dir
+    dir = isnothing(dir) ? datadir("ChickenPox") : dir
     LINK = "http://www-sop.inria.fr/members/Aurora.Rossi/data/chickenpox.json"
     if length(readdir((dir))) == 0
         datadeps_fetch(LINK, dir)
@@ -40,7 +40,7 @@ function create_chickenpox_dataset( normalize::Bool, num_timesteps_in::Int, num_
     f = Float32.(stack(data["FX"]))
     f = reshape(f, 1, size(f, 1), size(f, 2))
 
-    metadata = Dict(key => value + 1 for (key, value) in data["node_ids"])
+    metadata = Dict(Symbol(key) => value + 1 for (key, value) in data["node_ids"])
 
     if normalize
         f = (f .- Statistics.mean(f, dims=(2))) ./ Statistics.std(f, dims=(2)) #Z-score normalization
@@ -74,8 +74,6 @@ Spatiotemporal Signal Processing with Graph Neural Networks"](https://arxiv.org/
 
 # Examples
 ```julia-repl
-julia> using JSON3 # import JSON3
-
 julia> dataset = ChickenPox()
 dataset ChickenPox:
   metadata  =>    Dict{Symbol, Any} with 20 entries

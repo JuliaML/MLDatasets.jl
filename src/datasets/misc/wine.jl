@@ -70,7 +70,7 @@ function Wine(; as_df = true, dir = nothing)
     path = joinpath(@__DIR__, "..", "..", "..", "data", "wine.csv")
     df = read_csv(path)
 
-    features = df[!, DataFrames.Not(:Wine)]
+    features = df[!, setdiff(names(df), ["Wine"])]
     targets = df[!, [:Wine]]
 
     metadata = Dict{String, Any}()

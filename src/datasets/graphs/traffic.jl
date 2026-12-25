@@ -1,8 +1,8 @@
 function traffic_datadir(dname ::String, dir = nothing)
     if dname == "PEMSBAY"
-        dir = isnothing(dir) ? datadep"PEMSBAY" : dir
+        dir = isnothing(dir) ? datadir("PEMSBAY") : dir
     elseif dname == "METRLA"
-        dir = isnothing(dir) ? datadep"METRLA" : dir
+        dir = isnothing(dir) ? datadir("METRLA") : dir
     end
     LINK = "http://www-sop.inria.fr/members/Aurora.Rossi/data/$dname.zip"
     if length(readdir((dir))) == 0

@@ -105,7 +105,7 @@ end
 function ZINC(; split = :train, subset = false, dir = nothing)
     @assert split in [:train, :val, :test] "split must be :train, :val, or :test"
 
-    root      = isnothing(dir) ? datadep"ZINC" : dir
+    root      = isnothing(dir) ? datadir("ZINC") : dir
     split_str = String(split)
     data_dir  = _zinc_data_dir(root)
 

@@ -10,7 +10,7 @@ end
 
 
 function tb_datadir(dir = nothing)
-    dir = isnothing(dir) ? datadep"TemporalBrains" : dir
+    dir = isnothing(dir) ? datadir("TemporalBrains") : dir
     LINK = "http://www-sop.inria.fr/members/Aurora.Rossi/data/LabelledTBN.zip"
     if length(readdir((dir))) == 0
         datadeps_fetch(LINK, dir)

@@ -9,7 +9,7 @@ function __init__windmillenergy()
 end
 
 function windmillenergy_datadir(size::String, dir = nothing)
-    dir = isnothing(dir) ? datadep"WindMillEnergy" : dir
+    dir = isnothing(dir) ? datadir("WindMillEnergy") : dir
     if size == "small" || size == "medium" || size == "large"
         LINK = "http://www-sop.inria.fr/members/Aurora.Rossi/data/windmill_output_$(size).json"
     else
@@ -77,8 +77,6 @@ The node features and targets are the number of hourly energy output of the wind
 # Examples
 
 ```julia-repl
-julia> using JSON3
-
 julia> dataset = WindMillEnergy(;size= "small");
 
 julia> dataset.graphs[1]

@@ -38,6 +38,11 @@ struct Reddit <: AbstractDataset
     graphs::Vector{Graph}
 end
 
+# Typed parsing: the full graph has too many links to allocate a dictionary for each.
+const RedditGraphJSON = @NamedTuple{directed::Bool, multigraph::Bool, graph::Any,
+                                    nodes::Vector{@NamedTuple{id::String, test::Bool, val::Bool}},
+                                    links::Vector{@NamedTuple{source::Int, target::Int}}}
+
 function Reddit(; full = true, dir = nothing)
     DATAFILES = [
         "reddit-G.json", "reddit-G_full.json", "reddit-adjlist.txt",
@@ -57,33 +62,29 @@ function Reddit(; full = true, dir = nothing)
     feat_path = datafile(DEPNAME, DATA[5], dir)
 
     # Read the json files
-    graph = read_json(graph_json)
-    class_map = read_json(class_map_json)
-    id_map = read_json(id_map_json)
+    graph = read_json(graph_json, RedditGraphJSON)
+    class_map = read_json(class_map_json, Dict{String, Int})
+    id_map = read_json(id_map_json, Dict{String, Int})
 
     # Metadata
-    directed = graph["directed"]
-    multigraph = graph["multigraph"]
-    links = graph["links"]
-    nodes = graph["nodes"]
+    (; directed, multigraph, links, nodes) = graph
     num_edges = directed ? length(links) : length(links) * 2
     num_nodes = length(nodes)
-    @assert length(graph["graph"]) == 0 # should be zero
+    @assert length(graph.graph) == 0 # should be zero
 
     # edges
-    s = get.(links, "source", nothing) .+ 1
-    t = get.(links, "target", nothing) .+ 1
+    s = [link.source + 1 for link in links]
+    t = [link.target + 1 for link in links]
     if !directed
         s, t = [s; t], [t; s]
     end
 
     # labels
-    node_keys = get.(nodes, "id", nothing)
-    node_idx = [id_map[key] for key in node_keys] .+ 1
+    node_idx = [id_map[node.id] + 1 for node in nodes]
 
     sort_order = sortperm(node_idx)
     node_idx = node_idx[sort_order]
-    labels = [class_map[key] for key in node_keys][sort_order]
+    labels = [class_map[node.id] for node in nodes][sort_order]
     @assert length(node_idx) == length(labels)
 
     # features
@@ -91,8 +92,8 @@ function Reddit(; full = true, dir = nothing)
     features = permutedims(features, (2, 1))
 
     # split
-    test_mask = get.(nodes, "test", nothing)[sort_order]
-    val_mask = get.(nodes, "val", nothing)[sort_order]
+    test_mask = BitVector(node.test for node in nodes)[sort_order]
+    val_mask = BitVector(node.val for node in nodes)[sort_order]
     # A node should not be both test and validation
     @assert sum(val_mask .& test_mask) == 0
     train_mask = nor.(test_mask, val_mask)

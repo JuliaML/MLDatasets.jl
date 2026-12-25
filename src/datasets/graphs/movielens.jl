@@ -509,7 +509,7 @@ function get_movielens_metadata(data::Tuple)::Dict
 end
 
 function movielens_datadir(name, dir = nothing)
-    dir = isnothing(dir) ? datadep"MovieLens" : dir
+    dir = isnothing(dir) ? datadir("MovieLens") : dir
     dname = "ml-" * name
     LINK = "https://files.grouplens.org/datasets/movielens/$dname.zip"
     d = joinpath(dir, dname)
