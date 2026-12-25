@@ -1,11 +1,16 @@
 version: 2
-enable-beta-ecosystems: true
 updates:
   - package-ecosystem: "julia"
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      julia-dependencies:
+        patterns: ["*"]
   - package-ecosystem: "github-actions"
     directory: "/" # Location of package manifests
     schedule:
       interval: "monthly"
+    groups:
+      github-actions:
+        patterns: ["*"]

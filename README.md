@@ -2,7 +2,7 @@
 
 [![Docs Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://JuliaML.github.io/MLDatasets.jl/stable)
 [![Docs Latest](https://img.shields.io/badge/docs-dev-blue.svg)](https://JuliaML.github.io/MLDatasets.jl/dev)
-[![CI](https://github.com/JuliaML/MLDatasets.jl/workflows/Unit%20test/badge.svg)](https://github.com/JuliaML/MLDatasets.jl/actions)
+[![CI](https://github.com/JuliaML/MLDatasets.jl/actions/workflows/CI.yml/badge.svg?branch=master)](https://github.com/JuliaML/MLDatasets.jl/actions/workflows/CI.yml)
 
 This package represents a community effort to provide a common interface for accessing common Machine Learning datasets. 
 In contrast to other data-related Julia packages, the focus of MLDatasets.jl is specifically on downloading, unpacking, and accessing benchmark datasets. 
