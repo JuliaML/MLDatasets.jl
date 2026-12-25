@@ -78,6 +78,7 @@ end
 
     x, y = dtrain[1:2]
     @test x isa Vector{Dict{Symbol, Any}}
+    @test x[1][:atoms] isa Vector{Dict{Symbol, Any}}
     @test length(x) == 2
     @test y isa Vector{Int}
     @test length(y) == 2

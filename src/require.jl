@@ -88,7 +88,7 @@ macro require(ex)
         # usage: @require import Foo: foo, bar
         @warn "lazily importing symbols are not supported, fallback to eager mode"
         return ex
-    elseif x.head == :as # compat: Julia at least v1.6
+    elseif x.head == :as
         # usage: @require import Foo as RequireFoo
         m = _require_load(__module__, x.args[2], uuid, x.args[1].args[1])
         isa(m, Module) && return m

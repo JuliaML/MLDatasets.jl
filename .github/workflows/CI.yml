@@ -23,8 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         version:
-          - '1.6' # Replace this with the minimum Julia version that your package supports. 
-          - '1.10'
+          - '1.10' # minimum supported version
           - '1'    # latest stable 1.x releas
           - 'nightly' # latest nightly release
         os: [ubuntu-latest]

@@ -77,8 +77,6 @@ The node features and targets are the number of hourly energy output of the wind
 # Examples
 
 ```julia-repl
-julia> using JSON3
-
 julia> dataset = WindMillEnergy(;size= "small");
 
 julia> dataset.graphs[1]

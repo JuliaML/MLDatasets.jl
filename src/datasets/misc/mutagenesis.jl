@@ -70,6 +70,11 @@ end
 
 Mutagenesis(; split = :train, dir = nothing) = Mutagenesis(split; dir)
 
+# JSON arrays are parsed as `Vector{Any}`
+narrow_eltypes(x) = x
+narrow_eltypes(x::Vector) = map(narrow_eltypes, x)
+narrow_eltypes(x::Dict) = (map!(narrow_eltypes, values(x)); x)
+
 function Mutagenesis(split::Symbol; dir = nothing)
     DEPNAME = "Mutagenesis"
     DATA = "data.json"
@@ -79,20 +84,19 @@ function Mutagenesis(split::Symbol; dir = nothing)
 
     data_path = datafile(DEPNAME, DATA, dir)
     metadata_path = datafile(DEPNAME, METADATA, dir)
-    samples = read_json(data_path)
-    metadata = read_json(metadata_path)
-    labelkey = metadata["label"]
-    targets = map(i -> i[labelkey], samples)
-    features = map(x -> delete!(copy(x), Symbol(labelkey)), samples)
-    val_num = metadata["val_samples"]
-    test_num = metadata["test_samples"]
+    samples = narrow_eltypes(read_json(data_path; dicttype = Dict{Symbol, Any}))
+    metadata = narrow_eltypes(read_json(metadata_path; dicttype = Dict{Symbol, Any}))
+    labelkey = Symbol(metadata[:label])
+    targets = map(x -> x[labelkey], samples)
+    features = map(x -> delete!(x, labelkey), samples)
+    val_num = metadata[:val_samples]
+    test_num = metadata[:test_samples]
     train_idxs = 1:(length(samples) - val_num - test_num)
     val_idxs = (length(samples) - val_num - test_num + 1):(length(samples) - test_num)
     test_idxs = (length(samples) - test_num + 1):length(samples)
     indexes = split == :train ? train_idxs :
               split == :val ? val_idxs :
               split == :test ? test_idxs : 1:length(samples)
-    metadata = Dict(metadata)
     metadata[:data_path] = data_path
     metadata[:metadata_path] = metadata_path
 

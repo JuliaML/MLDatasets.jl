@@ -37,8 +37,8 @@ function read_mat(path)
     return MAT.matread(path)
 end
 
-function read_json(path)
-    return open(JSON3.read, path)
+function read_json(path, args...; kws...)
+    return JSON.parsefile(path, args...; kws...)
 end
 
 function read_chemfile(path)

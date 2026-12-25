@@ -11,6 +11,7 @@ using Glob
 using DelimitedFiles: readdlm
 using FileIO
 import CSV
+import JSON
 using LazyModules: @lazy
 using Statistics
 
@@ -22,7 +23,6 @@ include("require.jl") # export @require
 # In the other case instead, use `require import SomePkg` to force
 # the use to manually import.
 
-@require import JSON3 = "0f8b85d8-7281-11e9-16c2-39a750bddbf1"
 @require import DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
 @require import ImageShow = "4e3cecfd-b093-5904-9786-8bbb286a6a31"
 @require import Chemfiles = "46823bd8-5fb3-5f92-9aa0-96921f3dd015"
