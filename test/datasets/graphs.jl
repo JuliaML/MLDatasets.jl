@@ -123,6 +123,58 @@ end
         @test maximum(a) == g.num_nodes
     end
 end
+
+@testset "$label" for (label, load, num_nodes, num_edges, num_features, num_ones) in [
+    ("WebKB cornell", () -> WebKB("cornell"), 183, 298, 1703, 17240),
+    ("WebKB texas", () -> WebKB("texas"), 183, 325, 1703, 15266),
+    ("WebKB wisconsin", () -> WebKB("wisconsin"), 251, 515, 1703, 24057),
+    ("Actor", Actor, 7600, 30019, 932, 40977)
+]
+    data = load()
+    @test data isa AbstractDataset
+    @test length(data) == 1
+    @test data.metadata["num_classes"] == 5
+
+    g = data[1]
+    @test g === data[:]
+    @test g isa MLDatasets.Graph
+    @test g.num_nodes == num_nodes
+    @test g.num_edges == num_edges
+
+    x, y = g.node_data.features, g.node_data.targets
+    @test x isa Matrix{Float32}
+    @test size(x) == (num_features, num_nodes)
+    @test all(v -> v == 0 || v == 1, x)
+    @test sum(x) == num_ones
+    @test y isa Vector{Int}
+    @test sort(unique(y)) == 1:5
+
+    s, t = g.edge_index
+    @test issorted(collect(zip(s, t)))
+    @test allunique(zip(s, t))
+    @test 1 <= minimum(s) && maximum(s) <= num_nodes
+    @test 1 <= minimum(t) && maximum(t) <= num_nodes
+
+    # 10 splits: in each one, every node is in exactly one of the three sets
+    masks = (g.node_data.train_mask, g.node_data.val_mask, g.node_data.test_mask)
+    @test all(m -> m isa BitMatrix && size(m) == (10, num_nodes), masks)
+    @test all(==(1), sum(masks))
+end
+
+@testset "WebKB and Actor details" begin
+    # Older versions of the source data used the Texas node file for Cornell
+    @test WebKB("cornell")[1].node_data.features != WebKB("texas")[1].node_data.features
+    @test WebKB("Cornell")[1].num_edges == 298
+    @test_throws ArgumentError WebKB("chameleon")
+
+    # The Actor node file is not sorted: its first line is node 4873 (0-based),
+    # with features 521, 92, 111, 77, 770 and label 3
+    g = Actor()[1]
+    @test findall(!iszero, g.node_data.features[:, 4874]) ==
+          sort([521, 92, 111, 77, 770] .+ 1)
+    @test g.node_data.targets[4874] == 4
+end
+
 @testset "AmazonComputers" begin
     data = AmazonComputers()
     @test data isa AbstractDataset
